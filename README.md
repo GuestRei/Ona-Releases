@@ -22,15 +22,28 @@ Bienvenida al canal oficial y público de **ONA Digital**, la aplicación móvil
 
 ---
 
-## 🤖 Versión para Android (Instalador APK): **v1.0.23**
+## 🤖 Versión para Android (Instalador APK): **v1.0.24**
 
-[![Descargar APK](https://img.shields.io/badge/Descargar%20APK-v1.0.23-00a8a3?style=for-the-badge&logo=android&logoColor=white)](https://github.com/GuestRei/Ona-Releases/releases/download/v1.0.23/app-release.apk)
+[![Descargar APK](https://img.shields.io/badge/Descargar%20APK-v1.0.24-00a8a3?style=for-the-badge&logo=android&logoColor=white)](https://github.com/GuestRei/Ona-Releases/releases/download/v1.0.24/app-release.apk)
 [![Releases de GitHub](https://img.shields.io/github/v/release/GuestRei/Ona-Releases?color=00a8a3&label=Versi%C3%B3n%20Oficial&style=for-the-badge)](https://github.com/GuestRei/Ona-Releases/releases/latest)
 
 - **Archivo instalador:** `app-release.apk`
-- **Versión:** 1.0.23 (código 23)
+- **Versión:** 1.0.24 (código 24)
 - **Tamaño:** ~29.7 MB
 - **Requisitos:** Android 8.0 o superior (`arm64-v8a`)
+
+---
+
+## 🌟 Novedades v1.0.24:
+- **Motor de Entrenamiento Inteligente (Episodio 2):**
+  - **Doble progresión** en etapa general (primero +1 rep hasta techo del rango y luego +2,5 kg), detección de estancamiento (≥4 sesiones sin subir) con tarjetas de consejos y **foco mensual** configurable (+1 serie y objetivo semanal 12 en el grupo elegido).
+  - **Superseries automáticas en modo 20 min** (A1/A2 y B1/B2 con 20 s de descanso entre pares), alternancia empuje/tirón, cadencia en técnica y **fórmula de Brzycki** unificada en peso inicial y Progresiones.
+- **Biblioteca Ampliada y Auditada a 448 Ejercicios:**
+  - **37 ejercicios con pesa rusa (Kettlebell)** + nueva opción de material en casa, **72 ejercicios de libros**, suelo pélvico/isométricos para mayores/core, Músculo Lab y eliminación de 10 duplicados.
+  - Revisión clínica de 72 etiquetas, abdominales reclasificados a patrón `core`, **errores comunes** en 34 ejercicios, **calentamiento a medida** y nueva tarjeta **«Vuelta a la calma»** adaptada a cada sesión y etapa.
+  - Buscador tolerante y bilingüe (español/inglés) con nombres castellanizados.
+- **UI, Ciclo Menstrual y RGPD:**
+  - Rediseño de las tarjetas de **Progresiones**, botón **«Registrar mi regla →»** directamente en la tarjeta de predicción y retraso de regla en Inicio, oscurecido corregido de la visita guiada en móvil y enlace a la Política de Privacidad en la pantalla de consentimiento.
 
 ---
 
