@@ -22,15 +22,29 @@ Bienvenida al canal oficial y público de **ONA Digital**, la aplicación móvil
 
 ---
 
-## 🤖 Versión para Android (Instalador APK): **v1.0.24**
+## 🤖 Versión para Android (Instalador APK): **v1.0.25**
 
-[![Descargar APK](https://img.shields.io/badge/Descargar%20APK-v1.0.24-00a8a3?style=for-the-badge&logo=android&logoColor=white)](https://github.com/GuestRei/Ona-Releases/releases/download/v1.0.24/app-release.apk)
+[![Descargar APK](https://img.shields.io/badge/Descargar%20APK-v1.0.25-00a8a3?style=for-the-badge&logo=android&logoColor=white)](https://github.com/GuestRei/Ona-Releases/releases/download/v1.0.25/app-release.apk)
 [![Releases de GitHub](https://img.shields.io/github/v/release/GuestRei/Ona-Releases?color=00a8a3&label=Versi%C3%B3n%20Oficial&style=for-the-badge)](https://github.com/GuestRei/Ona-Releases/releases/latest)
 
 - **Archivo instalador:** `app-release.apk`
-- **Versión:** 1.0.24 (código 24)
-- **Tamaño:** ~29.7 MB
+- **Versión:** 1.0.25 (código 25)
+- **Tamaño:** ~30.4 MB
 - **Requisitos:** Android 8.0 o superior (`arm64-v8a`)
+
+---
+
+## 🌟 Novedades v1.0.25:
+- **Entreno, Progresión y Plantilla Excel de Entrenador/a:**
+  - Persistencia de series marcadas al salir/volver, soporte de **peso y repeticiones por serie** dentro de «Cambiar pesos» (con conservación de diferencia en progresión, historial y «Próximo entreno»), y botón **«Ver resumen de hoy»** completo (`verResumenHoy`).
+  - Nueva plantilla **`ONA_Plantilla_Entrenador.xlsx`** con filtro previo por entorno (`Gimnasio` / `Casa` / `Mixto`) y lectura local `.xlsx` sin conexión ni IA.
+  - Calentamiento y «Vuelta a la calma» adaptados por grupo muscular y etapa posparto, ocultando «Sin peso» en máquinas/poleas.
+- **Seguridad Clínica, Etapas y Anticonceptivos:**
+  - Resultado **LEAF-Q** desglosado por áreas con comparativa anterior; límites de seguridad en embarazo/posparto con objetivo Fuerza (hipertrofia y RIR ≥ 3); molestias ampliadas y salud ósea refinada.
+  - Coherencia de etapas sin ciclo (**Mi etapa** con icono de brote, menopausia sin preguntas de regla/flujo, modo solo «Respiración y activación» en posparto temprano).
+  - Pausa visual en la flor con anticonceptivos hormonales, iconos propios de método, avisos opcionales de inyección trimestral y batería ampliada por fase.
+- **Rediseño Visual, Logros en Órbita y Guía con Personaje:**
+  - Pestañas de Perfil y Ciclo/Mi etapa unificadas, paleta granate (`#AD2D4D`) para la regla, botones unificados con relieve, reloj circular de descanso, confirmaciones propias (`confirmarOna`), iconos completos sin puntos residuales (`ona_iconos.js`), **órbita de logros** con 8 logros nuevos y **guía de inicio con personaje** en todas las etapas.
 
 ---
 

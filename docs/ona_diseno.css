@@ -447,7 +447,7 @@ input,textarea,select{border-radius:2px !important}
 .phone:has(#sticky-entreno-bar[style*="flex"]) #floating-group{transform:translateY(-72px)}
 
 .pg-seg button,.pg-tab,.ci-estado-btn,.e-btn,.msel,.bfiltro,.btn-o,.btn-t,.btn-n,.save-btn,
-.alerta-cta,.dash-profile-ico,.nav-btn,#ent-tab-hoy,#ent-tab-progreso,#ent-tab-historial,.pg-flecha,.pg-cd,.pg-fbtn{
+.alerta-cta,.dash-profile-ico,.nav-btn,#ent-tab-hoy,#ent-tab-progreso,#ent-tab-historial,#perfil-tabs [role="tab"],#ciclo-tabs [role="tab"],.pg-flecha,.pg-cd,.pg-fbtn{
   min-height:44px;
 }
 .dash-profile-ico{min-width:44px;width:44px !important;height:44px !important}
@@ -920,3 +920,407 @@ body .pg-seg2::before{width:calc((100% - 8px) / 2)}
     padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+
+/* ═════════════════════════════════════════════════════════════════
+   PESTAÑA CICLO (y sus equivalentes en embarazo, posparto y menopausia): paleta ONA Ciclo
+   Paleta de marca: #E00D42 · #AD2D4D · #7A3849 · #472F35 · #332C2E (+ tintes claros de ellas para los fondos).
+   Solo dentro de #s-ciclo. No toca la flor (#ciclo-svg), que conserva sus colores.
+   ═════════════════════════════════════════════════════════════════ */
+body #s-ciclo{
+  --c-carmin:#E00D42;--c-frambuesa:#AD2D4D;--c-vino:#7A3849;--c-ciruela:#472F35;--c-tinta:#332C2E;
+  --c-t50:#FBF1F3;--c-t100:#F3DDE2;--c-t200:#E4B9C3;--c-t300:#D08FA0;
+  --teal-50:var(--c-t50);--teal-100:var(--c-t100);--teal-200:var(--c-t200);--teal-300:var(--c-t300);
+  --teal-700:var(--c-frambuesa);--teal-800:var(--c-vino);--teal-900:var(--c-ciruela);--teal-950:var(--c-tinta);
+  --t:var(--c-frambuesa);--tl:var(--c-t100);--ton:var(--c-vino);--ton-grande:var(--c-frambuesa);
+  --n:var(--c-tinta);--g:var(--c-vino);--linea:var(--c-t100);
+}
+/* cabecera */
+body #s-ciclo .header{background:var(--c-tinta) !important}
+body #s-ciclo .header .hlabel,body #s-ciclo .header span:not(.logo):not(.tag),body #s-ciclo .header button,body #s-ciclo .header .btn-back{color:var(--c-t200) !important}
+body #s-ciclo .header .logo{color:#fff !important}
+/* selector Mi ciclo / Energía / Registro */
+body #s-ciclo .pg-seg{background:var(--c-t50) !important;border-color:var(--c-t100) !important}
+body #s-ciclo .pg-seg button{color:var(--c-vino) !important}
+body #s-ciclo .pg-seg button[aria-pressed="true"]{background:linear-gradient(180deg,var(--c-t100) 0%,var(--c-t200) 100%) !important;color:var(--c-ciruela) !important}
+body #s-ciclo .pg-seg::before{background:linear-gradient(180deg,var(--c-t100) 0%,var(--c-t200) 100%) !important}
+/* acciones y líneas */
+body #s-ciclo .ona-accion .oa-flecha,body #s-ciclo .ona-accion.oa-patron .oa-flecha{color:var(--c-frambuesa) !important}
+body #s-ciclo .ona-acciones,body #s-ciclo .ona-accion{border-color:var(--c-t100) !important}
+body #s-ciclo .ona-accion:active{background:rgba(173,45,77,.07) !important}
+body #s-ciclo .ona-accion:focus-visible,body #s-ciclo .ona-accion-primaria:focus-visible{outline-color:var(--c-carmin) !important}
+body #s-ciclo .ona-accion-primaria{background:var(--c-ciruela) !important;color:#fff !important}
+body #s-ciclo .ona-accion-primaria:active{background:var(--c-tinta) !important}
+body #s-ciclo .ona-accion-primaria .oa-flecha{color:var(--c-t200) !important}
+/* fases: filas planas con línea fina; la actual con barra carmín */
+body #s-ciclo .fase-card{background:transparent !important;border:0 !important;border-bottom:1px solid var(--c-t100) !important;border-radius:0 !important;box-shadow:none !important;transform:none !important;padding:14px 4px !important;margin:0 !important}
+body #s-ciclo .fase-card.active{background:var(--c-t50) !important;box-shadow:inset 3px 0 0 var(--c-carmin) !important;padding-left:12px !important}
+body #s-ciclo .fase-ahora{background:var(--c-carmin) !important;color:#fff !important}
+body #s-ciclo .fase-card span[style*="rgba(0,168,163"]{background:var(--c-t100) !important;color:var(--c-vino) !important}
+/* insignias, cifras y controles */
+body #s-ciclo #stat-duracion{background:var(--c-t100) !important;color:var(--c-vino) !important}
+body #s-ciclo #ciclo-evento-dias,body #s-ciclo #dur-ciclo-lbl-ciclo{color:var(--c-frambuesa) !important}
+body #s-ciclo input[type=range]{accent-color:var(--c-frambuesa)}
+body #s-ciclo input[type=date]{border-color:var(--c-t100) !important}
+body #s-ciclo a,body #s-ciclo .btn-s{color:var(--c-frambuesa)}
+/* tarjeta «Para tu etapa» */
+body #s-ciclo .ep-card{background:linear-gradient(135deg,#F8E9EC 0%,var(--c-t200) 100%) !important;color:var(--c-ciruela) !important}
+body #s-ciclo .ep-app,body #s-ciclo .ep-titulo,body #s-ciclo .ep-texto{color:var(--c-ciruela) !important}
+body #s-ciclo .ep-num{color:var(--c-vino) !important}
+body #s-ciclo .ep-punto{background:var(--c-t200) !important}
+body #s-ciclo .ep-punto.act{background:var(--c-frambuesa) !important}
+/* barra de navegación inferior */
+body #s-ciclo .nav-btn.active{color:var(--c-vino) !important;box-shadow:inset 0 2px 0 var(--c-carmin) !important}
+/* ejes y avisos del gráfico de Energía (los colores de fase se conservan) */
+body #s-ciclo #ener-grafico text[fill="#3f5f5c"]{fill:var(--c-vino)}
+body #s-ciclo #ener-grafico line[stroke="#d6e3e1"],body #s-ciclo #ener-grafico line[stroke="#d9e6e5"]{stroke:var(--c-t100)}
+/* tarjetas de estadísticas del ciclo */
+body #s-ciclo .ep-cifra{color:var(--c-ciruela) !important}
+body #s-ciclo #stat-duracion{background:rgba(255,255,255,.6) !important;color:var(--c-vino) !important}
+
+/* Aviso de ciclo en Inicio: misma gama que la pestaña Ciclo */
+#dash-alertas .alerta-stack .alerta-card.alerta-ciclo{background:linear-gradient(135deg,#F8E9EC 0%,#E4B9C3 100%) !important;box-shadow:0 6px 16px rgba(71,47,53,.15) !important}
+#dash-alertas .alerta-stack .alerta-card.alerta-ciclo .alerta-avatar{background:#fff !important}
+#dash-alertas .alerta-stack .alerta-card.alerta-ciclo .alerta-appname,#dash-alertas .alerta-stack .alerta-card.alerta-ciclo .alerta-titulo{color:#472F35 !important}
+#dash-alertas .alerta-stack .alerta-card.alerta-ciclo .alerta-desc{color:#472F35 !important}
+#dash-alertas .alerta-stack .alerta-card.alerta-ciclo .alerta-time{color:rgba(71,47,53,.7) !important}
+#dash-alertas .alerta-stack .alerta-card.alerta-ciclo .alerta-cta{color:#7A3849 !important}
+
+/* Batería por fase: botón de texto y lista con filetes finos */
+body #s-ciclo .bateria-sig{margin-top:12px;background:none;border:0;padding:0;font:inherit;font-size:13.5px;font-weight:700;color:var(--c-vino);cursor:pointer}
+body #s-ciclo .bateria-lista p{margin:0;padding:9px 0;border-top:1px solid rgba(122,56,73,.22)}
+body #s-ciclo .bateria-lista p:first-child{border-top:0;padding-top:0}
+body #s-ciclo .bateria-lista p:last-child{padding-bottom:0}
+
+/* ═══ Botones unificados: todos como «Vamos a entrenar» (aprobado por Moni) ═══
+   Mismo lenguaje: degradado turquesa vertical, esquinas de 16 px, sombra suave teñida y texto blanco en negrita.
+   NO se tocan: «Vamos a entrenar» y «Finalizar entrenamiento» (.btn-entrenar), NADA dentro de la pestaña Entreno (#s-entreno),
+   los de tipo on/off (selectores, chips, interruptores, pestañas, iconos, navegación), las filas de lista (text-align:left)
+   ni los enlaces de texto (fondo transparente / sin borde en línea). */
+:root{--btn-grad:linear-gradient(180deg,#12ADA7 0%,#06948F 55%,#00807C 100%);--btn-sombra:0 8px 18px rgba(0,128,124,.30),0 2px 4px rgba(7,19,18,.10),inset 0 1px 0 rgba(255,255,255,.25);--btn-grad-peligro:linear-gradient(180deg,#C0353A 0%,#A32024 55%,#8A1A1E 100%);--btn-sombra-peligro:0 8px 18px rgba(163,32,36,.28),0 2px 4px rgba(7,19,18,.10),inset 0 1px 0 rgba(255,255,255,.2)}
+body :is(.btn-t,.btn-n,.btn-o,.btn-s,.save-btn,.btn-empezar-entreno,.pg-guardar,.btn-socias-glass,.alerta-cta,.btn-anadir,.pasos-ok,.tj-b,.btn-regla,.est-btn):not(.btn-entrenar):not([style*="text-align:left"]):not([style*="background:transparent"]):not([style*="background: transparent"]):not([style*="border:none"]):not([style*="border: none"]):not([style*="background:var(--tl)"]):not([style*="background:var(--ve)"]):not([style*="background:none"]):not(#s-entreno *){
+  background:var(--btn-grad) !important;color:#fff !important;border:0 !important;border-radius:16px !important;box-shadow:var(--btn-sombra) !important;
+  min-height:52px;padding:14px 24px !important;font-weight:700 !important;letter-spacing:.6px;text-shadow:0 1px 1px rgba(0,60,58,.35);
+  display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none}
+body :is(.btn-t,.btn-n,.btn-o,.btn-s,.save-btn,.btn-empezar-entreno,.pg-guardar,.btn-socias-glass,.alerta-cta,.btn-anadir,.pasos-ok,.tj-b,.btn-regla,.est-btn):not(.btn-entrenar):not([style*="text-align:left"]):not([style*="background:transparent"]):not([style*="background: transparent"]):not([style*="border:none"]):not([style*="border: none"]):not([style*="background:var(--tl)"]):not([style*="background:var(--ve)"]):not([style*="background:none"]):not(#s-entreno *) *{color:inherit !important}
+/* los pequeños (ancho automático) conservan su tamaño compacto */
+body :is(.btn-t,.btn-n,.btn-o,.btn-s,.save-btn,.pg-guardar,.btn-anadir,.est-btn,.btn-regla)[style*="width:auto"]:not(.btn-entrenar):not([style*="text-align:left"]):not([style*="background:transparent"]):not([style*="border:none"]):not([style*="background:none"]):not(#s-entreno *),
+body :is(.btn-t,.btn-n,.btn-o,.btn-s,.save-btn,.pg-guardar,.btn-anadir,.est-btn,.btn-regla)[style*="width: auto"]:not(.btn-entrenar):not([style*="text-align:left"]):not([style*="background:transparent"]):not([style*="border:none"]):not([style*="background:none"]):not(#s-entreno *){
+  display:inline-flex;min-height:44px;padding:10px 18px !important;font-size:14px !important;letter-spacing:.3px;border-radius:14px !important;white-space:nowrap}
+/* acciones destructivas: misma forma, en rojo */
+body :is(.btn-peligro,.btn-t[style*="var(--d)"],.btn-t[style*="var(--r)"],.btn-n[style*="var(--r)"],.save-btn[style*="background:var(--r)"]):not([style*="background:transparent"]):not([style*="border:none"]):not([style*="background:none"]):not(#s-entreno *){
+  background:var(--btn-grad-peligro) !important;box-shadow:var(--btn-sombra-peligro) !important;color:#fff !important}
+body :is(.btn-t,.btn-n,.btn-o,.btn-s,.save-btn,.pg-guardar,.btn-anadir,.est-btn,.btn-regla):not(.btn-entrenar):not(#s-entreno *):active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.25) !important}
+body :is(.btn-t,.btn-n,.btn-o,.btn-s,.save-btn):not(.btn-entrenar):focus-visible{outline:3px solid #1E5753;outline-offset:3px}
+
+/* ═══ Todo lo de la regla y el ciclo, en paleta de rojos (aprobado por Moni) ═══
+   Mismo mapa de tokens que #s-ciclo, reutilizable con la clase .paleta-regla (pop-ups) o por id (tarjetas de Inicio y Perfil).
+   Dentro de estos contenedores --t, --tl, --teal-* y los botones unificados pasan a rojos. La flor (#ciclo-svg, #dash-rueda) conserva sus colores. */
+.paleta-regla,#dash-grad,#dash-prediccion,#dash-olvido-registro,#checkin-recalibrar-box,.alerta-card.alerta-ciclo,#perfil-fur-card,body #s-ciclo{
+  --c-carmin:#E00D42;--c-frambuesa:#AD2D4D;--c-vino:#7A3849;--c-ciruela:#472F35;--c-tinta:#332C2E;
+  --c-t50:#FBF1F3;--c-t100:#F3DDE2;--c-t200:#E4B9C3;--c-t300:#D08FA0;
+  --teal-50:var(--c-t50);--teal-100:var(--c-t100);--teal-200:var(--c-t200);--teal-300:var(--c-t300);
+  --teal-700:var(--c-frambuesa);--teal-800:var(--c-vino);--teal-900:var(--c-ciruela);--teal-950:var(--c-tinta);
+  --t:var(--c-frambuesa);--tl:var(--c-t100);--ton:var(--c-vino);--ton-grande:var(--c-frambuesa);
+  --rosa:var(--c-frambuesa);--rosal:var(--c-t50);
+  --btn-grad:linear-gradient(180deg,#B73A5B 0%,#AD2D4D 50%,#A02848 100%);--btn-sombra:0 8px 18px rgba(173,45,77,.30),0 2px 4px rgba(51,44,46,.10),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.paleta-regla [style*="#f9fafb"]{background:var(--c-t50) !important;border-color:var(--c-t100) !important}
+.paleta-regla .btn-t,.paleta-regla .btn-regla{background:var(--btn-grad) !important;box-shadow:var(--btn-sombra) !important}
+.alerta-card.alerta-ciclo{border-color:var(--c-t200) !important;background:var(--c-t50) !important}
+.alerta-card.alerta-ciclo::before{background:var(--c-frambuesa) !important}
+.alerta-card.alerta-ciclo .alerta-avatar{background:var(--c-frambuesa) !important;box-shadow:0 2px 8px rgba(173,45,77,.35) !important}
+.alerta-card.alerta-ciclo .alerta-appname,.alerta-card.alerta-ciclo .alerta-cta{color:var(--c-frambuesa) !important}
+.alerta-card.alerta-ciclo .alerta-cta{background:var(--c-t100) !important}
+#perfil-fur-card input[type="date"]{border-color:var(--c-t200) !important;accent-color:var(--c-frambuesa)}
+
+/* ═══ Un solo granate para todo lo de la regla: el de las tarjetas del Ciclo (#AD2D4D, texto #7A3849, fondos #FBF1F3 / #F3DDE2) ═══
+   Sustituye los rojos anaranjados antiguos (#D12A1E, #A8142A, #8A1148, #F26A47) en botones, avisos y filas de regla.
+   La flor y los gráficos de fase (#D12A1E…#5E1740) conservan su degradado propio. */
+:root{--granate:#AD2D4D;--granate-txt:#7A3849;--granate-50:#FBF1F3;--granate-100:#F3DDE2;--granate-200:#E4B9C3;
+  --granate-grad:linear-gradient(180deg,#B73A5B 0%,#AD2D4D 50%,#A02848 100%);--granate-sombra:0 8px 18px rgba(173,45,77,.30),0 2px 4px rgba(51,44,46,.10),inset 0 1px 0 rgba(255,255,255,.22)}
+body .btn-regla-si,.opcion-ciclo-si{background:var(--granate-grad) !important;box-shadow:var(--granate-sombra) !important;color:#fff !important}
+body .btn-regla-no,.opcion-ciclo-no,#perfil-ciclo-btn{background:linear-gradient(180deg,var(--granate-50) 0%,var(--granate-100) 100%) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 8px rgba(173,45,77,.16) !important;color:var(--granate-txt) !important}
+#perfil-ciclo-btn span,.opcion-ciclo-no div div:first-child,body .btn-regla-no,#checkin-recalibrar-box .btn-regla-no,#checkin-recalibrar-box > div:nth-child(2){color:var(--granate-txt) !important}
+.opcion-ciclo-no div div:last-child,#checkin-recalibrar-box > div:nth-child(1),#dash-olvido-registro [style*="#A8142A"],#s-ciclo .ona-accion.oa-patron .oa-ico,#s-ciclo .ona-accion.oa-patron .oa-flecha{color:var(--granate) !important}
+#checkin-recalibrar-box .btn-regla-si{text-shadow:0 1px 1px rgba(60,10,25,.35)}
+.paleta-regla .btn-regla-no,.paleta-regla .opcion-ciclo-no{background:linear-gradient(180deg,var(--granate-50) 0%,var(--granate-100) 100%) !important;color:var(--granate-txt) !important}
+
+/* ═══ Botón secundario «en blanco» (aprobado por Moni, 10 dic) ═══
+   Misma forma que los botones unificados (16 px, 52 px de alto, sombra suave, negrita), pero con fondo blanco y texto turquesa.
+   Se usa para la opción de «quedarse como está» junto a un botón unificado: «Seguir con mi peso actual», «Mantener la carga por ahora». */
+body .btn-blanco{
+  width:100%;margin-top:8px;min-height:52px;padding:14px 24px;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;
+  background:#fff;color:#00807C;border:1.5px solid #CAECEA;border-radius:16px;
+  box-shadow:0 8px 18px rgba(0,128,124,.10),0 2px 4px rgba(7,19,18,.06);
+  font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body .btn-blanco:active{background:#F2FBFA}
+body .btn-blanco:focus-visible{outline:2px solid #00807C;outline-offset:2px}
+.paleta-regla .btn-blanco{color:var(--granate,#AD2D4D);border-color:var(--granate-100,#F3DDE2);box-shadow:0 8px 18px rgba(173,45,77,.10),0 2px 4px rgba(7,19,18,.06)}
+/* variante para una respuesta negativa (p. ej. «Mal / Muy fatigada»): mismo botón en blanco, texto y borde en rojo suave */
+body .btn-blanco.btn-blanco-aviso{color:#A32024;border-color:#F1D3D4;box-shadow:0 8px 18px rgba(163,32,36,.08),0 2px 4px rgba(7,19,18,.06)}
+body .btn-blanco.btn-blanco-aviso:active{background:#FDF4F4}
+
+/* ═════════════════════════════════════════════════════════════════
+   LOGROS: copa (Perfil) y logros orbitando alrededor al pulsarla
+   Medallas e imagen de la copa en img/logros/ (generadas con Canva).
+   ═════════════════════════════════════════════════════════════════ */
+body .copa-boton{display:flex;align-items:center;gap:16px;width:100%;padding:10px 4px;background:none !important;border:none !important;box-shadow:none !important;cursor:pointer;text-align:left;min-height:0;color:inherit}
+.copa-logros{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;height:var(--copa);flex:none}
+.copa-logros img{position:relative;z-index:2;height:var(--copa);width:auto;filter:drop-shadow(0 4px 6px rgba(160,110,0,.25))}
+
+.orb-escena{position:relative;width:322px;height:322px;margin:6px auto 4px;max-width:100%}
+.orb-centro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;pointer-events:none}
+.orb-anillo{position:absolute;inset:0;animation:orbGira 70s linear infinite;pointer-events:none}
+.orb-anillo.orb-int{animation-duration:50s;animation-direction:reverse}
+.orb-anillo::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--rr) * 2);height:calc(var(--rr) * 2);transform:translate(-50%,-50%);border-radius:50%;border:1.5px dashed rgba(0,168,163,.22)}
+.orb-ext{--rr:140px}.orb-int{--rr:86px}
+.orb-pos{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;opacity:0;
+  transform:rotate(var(--a)) translateX(0) rotate(calc(var(--a) * -1)) scale(.2);
+  transition:transform .8s cubic-bezier(.2,.9,.25,1.15) var(--d),opacity .4s ease var(--d)}
+.orb-abierto .orb-pos{opacity:1;transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(var(--a) * -1)) scale(1)}
+body .orb-med{display:block;width:42px;height:42px;padding:0 !important;pointer-events:auto;min-height:0;border:none !important;border-radius:50% !important;background:none !important;box-shadow:0 3px 8px rgba(0,80,78,.18) !important;cursor:pointer;animation:orbGira 70s linear infinite reverse;transition:box-shadow .2s}
+.orb-int .orb-med{animation-duration:50s;animation-direction:normal}
+.orb-med img{width:100%;height:100%;display:block;border-radius:50%}
+.orb-med.orb-falta img{opacity:.32;filter:grayscale(1)}
+body .orb-med.orb-sel{box-shadow:0 0 0 3px #fff,0 0 0 5px #F2C94C,0 4px 12px rgba(160,110,0,.35) !important}
+.orb-pausa .orb-anillo,.orb-pausa .orb-med{animation-play-state:paused}
+@keyframes orbGira{to{transform:rotate(360deg)}}
+.orb-info[hidden]{display:none}
+.orb-info{display:flex;justify-content:flex-start;align-items:center;gap:12px;min-height:64px;padding:12px 14px;border-radius:16px;background:#f0fafa;margin-top:6px}
+@media (prefers-reduced-motion: reduce){
+  .orb-anillo,.orb-med{animation:none !important}
+  .orb-pos{transition:none}
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   GUÍA DE INICIO CON PERSONAJE: asoma desde abajo con un pequeño rebote y su bocadillo al lado.
+   Imágenes en img/guia/ (12 poses, fondo transparente). No bloquea la pantalla: se puede tocar lo de detrás.
+   ═════════════════════════════════════════════════════════════════ */
+.guia-ona{position:absolute;left:0;right:0;bottom:0;height:0;z-index:600;pointer-events:none}
+.guia-personaje{position:absolute;left:6px;bottom:8px;height:min(230px,34vh);max-width:42%;object-fit:contain;object-position:bottom;width:auto;transform:translateY(110%);transition:transform .75s cubic-bezier(.34,1.42,.64,1);filter:drop-shadow(0 6px 14px rgba(0,60,58,.25))}
+.guia-der .guia-personaje{left:auto;right:6px}
+.guia-bocadillo{position:absolute;left:142px;right:12px;bottom:150px;background:#fff;border-radius:18px;padding:14px 14px 10px;box-shadow:0 10px 30px rgba(0,60,58,.22),0 2px 6px rgba(0,0,0,.08);pointer-events:auto;opacity:0;transform:translateY(12px) scale(.92);transform-origin:left bottom;transition:opacity .3s ease .35s,transform .4s cubic-bezier(.34,1.42,.64,1) .35s}
+.guia-bocadillo::after{content:"";position:absolute;left:-7px;bottom:26px;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.guia-der .guia-bocadillo{left:12px;right:142px;transform-origin:right bottom}
+.guia-der .guia-bocadillo::after{left:auto;right:-7px}
+.guia-visible .guia-personaje{transform:translateY(0)}
+.guia-visible .guia-bocadillo{opacity:1;transform:none}
+.guia-ona:not(.guia-visible) .guia-personaje{transition-duration:.4s;transition-timing-function:ease-in}
+.guia-ona:not(.guia-visible) .guia-bocadillo{transition-delay:0s}
+.guia-titulo{font-family:var(--display,inherit);font-size:19px;font-weight:700;color:var(--n);margin-bottom:4px}
+.guia-texto{font-size:14.5px;line-height:1.5;color:var(--n)}
+.guia-texto b{color:#00807C}
+.guia-medalla{display:block;width:64px;height:64px;margin:4px auto 8px}
+.guia-botones{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+body .guia-btn{width:100%;min-height:42px;padding:10px 12px;border:none;border-radius:14px;background:var(--btn-grad);box-shadow:var(--btn-sombra);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+body .guia-btn-sec{width:100%;min-height:40px;padding:9px 12px;border-radius:14px;background:#fff;border:1.5px solid #CAECEA;color:#00807C;font-weight:700;font-size:14px;cursor:pointer;box-shadow:none}
+body .guia-saltar{display:block;margin:6px auto 0;padding:4px 8px;background:none !important;border:none !important;box-shadow:none !important;color:var(--g);font-size:12.5px;text-decoration:underline;cursor:pointer;min-height:0}
+.guia-pulso{animation:guiaPulso 1.6s ease-out infinite !important}
+@keyframes guiaPulso{0%{box-shadow:0 0 0 0 rgba(18,173,167,.65)}70%{box-shadow:0 0 0 14px rgba(18,173,167,0)}100%{box-shadow:0 0 0 0 rgba(18,173,167,0)}}
+@media (prefers-reduced-motion: reduce){
+  .guia-personaje,.guia-bocadillo{transition:none}
+  .guia-pulso{animation:none !important;outline:3px solid #12ADA7;outline-offset:2px}
+}
+/* Bocadillo por encima del botón señalado cuando este queda abajo */
+.guia-arriba .guia-bocadillo{left:12px;right:12px;transform-origin:center bottom;transition-property:opacity,transform,bottom}
+.guia-arriba .guia-bocadillo::after{left:50%;margin-left:-8px;bottom:-7px}
+/* Velo de la guía: todo translúcido salvo la zona de la que habla (no bloquea los toques) */
+#guia-velo{position:absolute;inset:0;z-index:590;pointer-events:none;opacity:0;transition:opacity .35s ease;overflow:hidden}
+#guia-velo.guia-velo-on{opacity:1}
+#guia-velo .guia-hueco{position:absolute;border-radius:18px;box-shadow:0 0 0 2000px rgba(245,242,236,.80);transition:left .3s,top .3s,width .3s,height .3s}
+#guia-velo.guia-sin-hueco .guia-hueco{left:50% !important;top:-40px !important;width:0 !important;height:0 !important}
+
+/* Repaso completo de la guía (Perfil › Mis datos): contador y botones en fila */
+.guia-contador{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#00807C;margin-bottom:2px}
+.guia-botones.guia-fila{flex-direction:row}
+.guia-botones.guia-fila > *{flex:1}
+body .guia-fila .guia-btn, body .guia-fila .guia-btn-sec{font-size:13px;padding:9px 6px;white-space:nowrap}
+
+/* Progreso e Historial: los botones principales con el mismo relieve que el resto de la app
+   (la regla unificada excluye #s-entreno para no tocar las tarjetas de ejercicio) */
+body #ent-sub-progreso .pg-guardar,
+body #ent-sub-historial :is(.btn-t,.save-btn):not([style*="width:auto"]):not([style*="background:none"]):not([style*="background:transparent"]):not([style*="border:none"]){
+  background:var(--btn-grad) !important;color:#fff !important;border:0 !important;border-radius:16px !important;box-shadow:var(--btn-sombra) !important;
+  min-height:52px;padding:14px 24px !important;font-weight:700 !important;letter-spacing:.6px;text-shadow:0 1px 1px rgba(0,60,58,.35);
+  display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;cursor:pointer}
+body #ent-sub-progreso .pg-guardar:active,
+body #ent-sub-historial :is(.btn-t,.save-btn):active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.25) !important}
+/* «Añadir foto»: botón secundario (blanco, borde turquesa, redondeado) */
+body #ent-sub-progreso .pg-fbtn{background:#fff !important;border:1.5px solid #CAECEA !important;border-radius:14px !important;color:#00807C !important;min-height:48px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,60,58,.08)}
+
+/* Historial · resumen: número arriba, línea fina, etiqueta debajo; sin caja (diseño elegido por Moni) */
+.hist-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.hist-stat{text-align:center;padding:6px 2px 4px}
+.hist-stat-num{font-size:26px;font-weight:800;line-height:1.1;padding-bottom:8px;border-bottom:1.5px solid var(--linea)}
+.hist-stat-lbl{font-size:14px;font-weight:700;color:#1E5753;margin-top:8px;line-height:1.3}
+/* El personaje, por delante del bocadillo (_guiaEvitarSolape aparta el bocadillo para que no tape su texto) */
+.guia-personaje{z-index:2}
+.guia-bocadillo{z-index:1}
+
+/* «Cómo se ha adaptado tu rutina»: botón blanco (como los secundarios de Progreso) en vez de franja con «+» en cuadro */
+body #riesgos-gate details.card{background:transparent !important;padding:0 !important;box-shadow:none !important;margin-bottom:16px !important}
+body #riesgos-gate details.card > summary{
+  background:#fff !important;border:1.5px solid #CAECEA !important;border-radius:14px !important;
+  box-shadow:0 2px 6px rgba(0,60,58,.08) !important;min-height:48px;box-sizing:border-box;padding:10px 16px !important;
+  color:#00807C !important;font-size:15px !important;font-weight:700 !important;
+}
+body #riesgos-gate details.card > summary::after{border:0 !important;width:auto;height:auto;font-size:22px;color:#00807C}
+body #riesgos-gate details.card[open] > ul{padding:4px 14px 0 !important;margin-left:18px !important}
+
+/* Aviso de seguridad de la situación (semanas mínimas tras el parto): tarjeta con relieve, como las de los ejercicios */
+body #rutina-avisos .card.aviso-situacion{background:var(--teal-50) !important;border:0 !important;border-radius:14px !important;box-shadow:0 2px 6px rgba(0,60,58,.08) !important}
+body #rutina-avisos .aviso-situacion .btn-o{background:#fff !important;border:1.5px solid #CAECEA !important;border-radius:14px !important;color:#00807C !important;box-shadow:0 2px 6px rgba(0,60,58,.08) !important;min-height:48px}
+
+/* ── Temporizador de descanso: tarjeta blanca con reloj circular y desplegable del tiempo ── */
+body #timer-widget.timer-widget{background:#fff !important;border:1.5px solid #CAECEA !important;border-radius:18px !important;box-shadow:0 4px 14px rgba(0,60,58,.10) !important;padding:14px 14px 14px 16px !important;gap:14px !important;align-items:center;margin:10px 0 8px !important;position:relative}
+#timer-widget .tw-reloj{position:relative;flex:none;width:72px;height:72px}
+#timer-widget .tw-reloj svg{width:72px;height:72px;transform:rotate(-90deg)}
+#timer-widget .tw-fondo{fill:none;stroke:#E3F4F3;stroke-width:6}
+#timer-widget .tw-arco{fill:none;stroke:#00A8A3;stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .5s linear,stroke .3s}
+#timer-widget .tw-arco.fin{stroke:var(--r,#c0392b)}
+#timer-widget svg.tw-ico{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%)}
+#timer-widget .tw-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+body #timer-widget .timer-label{font-size:13px !important;font-weight:700;color:#1E5753;margin:0;letter-spacing:.2px}
+body #timer-widget .timer-num{font-size:34px !important;line-height:1.05;font-weight:800;color:#00807C;min-width:0;font-variant-numeric:tabular-nums}
+#timer-widget .tw-sel{position:relative;display:inline-flex;align-items:center;align-self:flex-start;margin-top:6px}
+#timer-widget .tw-sel-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#timer-widget .tw-sel select{appearance:none;-webkit-appearance:none;font:inherit;font-size:14px;font-weight:700;color:#00807C;background:#F4FBFA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300807C' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;border:1.5px solid #CAECEA !important;border-radius:12px !important;padding:8px 34px 8px 12px;min-height:40px;cursor:pointer}
+#timer-widget .tw-cerrar{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:#F4FBFA;color:#1E5753;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+/* Botones de las tarjetas de aviso en Entreno › Hoy: principal con el relieve nuevo y secundario blanco, mismo tamaño */
+body #s-entreno :is(#rutina-avisos,#riesgos-gate,#bloque-activacion) .btn-t:not([style*="width:auto"]){
+  background:var(--btn-grad) !important;color:#fff !important;border:0 !important;border-radius:16px !important;box-shadow:var(--btn-sombra) !important;
+  min-height:52px;padding:14px 24px !important;font-weight:700 !important;letter-spacing:.6px;text-shadow:0 1px 1px rgba(0,60,58,.35);
+  display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;cursor:pointer;width:100%}
+body #s-entreno :is(#rutina-avisos,#riesgos-gate,#bloque-activacion) .btn-t:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.25) !important}
+body #rutina-avisos .aviso-situacion .btn-o{min-height:52px !important;border-radius:16px !important;font-weight:700 !important;font-size:15px !important;width:100%}
+body #rutina-avisos .aviso-situacion .btn-t{font-size:15px !important}
+
+/* Perfil › Cambia tu contexto de entrenamiento: botones finos (Cambiar etapa / Editar) */
+body #s-perfil #perfil-contexto-card .btn-o[style*="width:auto"]{min-height:34px !important;height:auto;padding:6px 16px !important;font-size:13px !important;border-radius:12px !important;letter-spacing:.3px}
+
+/* Entreno › Hoy: avisos como las tarjetas de Inicio (pila con «Entendido») y aviso del posparto */
+#rutina-avisos .av-entreno{margin:4px 0 14px}
+#rutina-avisos .alerta-card.aviso-situacion{position:relative;margin-bottom:14px}
+#rutina-avisos .aviso-situacion .alerta-desc{-webkit-line-clamp:unset !important;display:block !important;overflow:visible !important}
+#rutina-avisos .alerta-desc a{color:inherit;font-weight:700;text-decoration:underline}
+
+
+/* Entreno › Hoy: las tarjetas de aviso copian el diseño de las de Inicio (mismas reglas que #dash-alertas, generadas) */
+#rutina-avisos .alerta-stack .alerta-card{
+  height:176px;box-sizing:border-box;display:flex !important;flex-direction:column;justify-content:space-between;align-items:stretch;gap:6px;
+  padding:16px 18px !important;border:none !important;border-radius:20px !important;overflow:hidden;
+  background:linear-gradient(135deg,#00a8a3 0%,#00726f 100%) !important;color:#fff !important;
+  box-shadow:0 6px 16px rgba(0,60,58,.25) !important;
+}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo{background:linear-gradient(135deg,#E8452E 0%,#C8102E 55%,#8A1148 100%) !important;box-shadow:0 6px 16px rgba(168,20,42,.35) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-warn{background:linear-gradient(135deg,#F0B93A 0%,#D48A12 100%) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ok{background:linear-gradient(135deg,#2a8a82 0%,#1e5753 100%) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-info{background:linear-gradient(135deg,#00a8a3 0%,#00726f 100%) !important}
+#rutina-avisos .alerta-stack .alerta-card::after{content:'';position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none}
+#rutina-avisos .alerta-stack .alerta-head{display:flex;align-items:center;gap:8px;margin:0}
+#rutina-avisos .alerta-stack .alerta-avatar{width:26px !important;height:26px !important;background:#fff !important;box-shadow:none !important;color:inherit}
+#rutina-avisos .alerta-stack .alerta-ico{font-size:15px}
+#rutina-avisos .alerta-stack .alerta-appname{flex:1;color:rgba(255,255,255,.92) !important;font-size:14px !important;font-weight:700}
+#rutina-avisos .alerta-stack .alerta-time{color:rgba(255,255,255,.75) !important;font-size:13px !important}
+#rutina-avisos .alerta-stack .alerta-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+#rutina-avisos .alerta-stack .alerta-titulo{color:#fff !important;font-family:var(--display);font-weight:400;font-size:18px;line-height:1.2;margin:0 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#rutina-avisos .alerta-stack .alerta-desc{color:rgba(255,255,255,.9) !important;font-size:14px;line-height:1.4;margin:0;-webkit-line-clamp:2}
+#rutina-avisos .alerta-stack.expanded .alerta-desc{-webkit-line-clamp:2;display:-webkit-box}
+#rutina-avisos .alerta-stack .alerta-cta{align-self:flex-start;background:#fff !important;color:#8A1148 !important;border-radius:999px !important;padding:7px 14px !important;font-size:14px;min-height:0}
+#rutina-avisos .alerta-stack .alerta-card.alerta-info .alerta-cta,#rutina-avisos .alerta-stack .alerta-card.alerta-ok .alerta-cta{color:#00726f !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-warn .alerta-cta{color:#8a6400 !important}
+#rutina-avisos .alerta-stack .alerta-card{background:linear-gradient(135deg,rgba(0,168,163,.78) 0%,rgba(0,114,111,.78) 100%) !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,60,58,.18) !important;outline:1px solid rgba(255,255,255,.35);outline-offset:-1px}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo{background:linear-gradient(135deg,rgba(232,69,46,.78) 0%,rgba(200,16,46,.78) 55%,rgba(138,17,72,.78) 100%) !important;box-shadow:0 6px 16px rgba(168,20,42,.22) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-warn{background:linear-gradient(135deg,rgba(240,185,58,.8) 0%,rgba(212,138,18,.8) 100%) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ok{background:linear-gradient(135deg,rgba(42,138,130,.8) 0%,rgba(30,87,83,.8) 100%) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-info{background:linear-gradient(135deg,rgba(0,168,163,.78) 0%,rgba(0,114,111,.78) 100%) !important}
+#rutina-avisos .alerta-stack .alerta-card{height:252px;-webkit-backdrop-filter:none;backdrop-filter:none;outline:none;
+  background:linear-gradient(135deg,#D3EFED 0%,#9ADBD7 100%) !important;color:#1e5753 !important;box-shadow:0 6px 16px rgba(0,60,58,.15) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-info{background:linear-gradient(135deg,#D3EFED 0%,#9ADBD7 100%) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo{background:linear-gradient(135deg,#FDE3DC 0%,#F6A596 100%) !important;box-shadow:0 6px 16px rgba(168,20,42,.15) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-warn{background:linear-gradient(135deg,#FDF0CC 0%,#F6D27A 100%) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ok{background:linear-gradient(135deg,#D8EBE5 0%,#A5D2C9 100%) !important}
+#rutina-avisos .alerta-stack .alerta-card::after{background:rgba(255,255,255,.35)}
+#rutina-avisos .alerta-stack .alerta-avatar{box-shadow:0 1px 4px rgba(0,0,0,.12) !important}
+#rutina-avisos .alerta-stack .alerta-appname{color:#1e5753 !important}
+#rutina-avisos .alerta-stack .alerta-time{color:rgba(30,87,83,.7) !important}
+#rutina-avisos .alerta-stack .alerta-titulo{color:#0d3b38 !important;font-size:17px;-webkit-line-clamp:3}
+#rutina-avisos .alerta-stack .alerta-desc{color:#2c5a56 !important;-webkit-line-clamp:5;overflow:visible}
+#rutina-avisos .alerta-stack.expanded .alerta-desc{-webkit-line-clamp:5}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-appname{color:#8A1148 !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-time{color:rgba(138,17,72,.7) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-titulo{color:#6b0f2a !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-desc{color:#7a2a3a !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-warn .alerta-appname,#rutina-avisos .alerta-stack .alerta-card.alerta-warn .alerta-titulo{color:#5c4000 !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-warn .alerta-desc{color:#6b5316 !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-warn .alerta-time{color:rgba(92,64,0,.7) !important}
+#rutina-avisos .alerta-stack .alerta-cta{background:#fff !important;color:#00726f !important;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-cta{color:#A8142A !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-warn .alerta-cta{color:#8a6400 !important}
+#rutina-avisos .alerta-stack .alerta-card::after{z-index:0}
+#rutina-avisos .alerta-stack .alerta-head,#rutina-avisos .alerta-stack .alerta-body,#rutina-avisos .alerta-stack .alerta-cta{position:relative;z-index:1}
+#rutina-avisos .alerta-stack .alerta-card.alerta-info{background:linear-gradient(135deg,#CCE6E5 0%,#96D1CC 100%) !important;box-shadow:0 6px 16px rgba(0,60,58,.15) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo{background:linear-gradient(135deg,#EEF7F6 0%,#A4D8D3 100%) !important;box-shadow:0 6px 16px rgba(0,60,58,.15) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-warn{background:linear-gradient(135deg,#84C8C3 0%,#3FB0AB 100%) !important;box-shadow:0 6px 16px rgba(0,60,58,.18) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ok{background:linear-gradient(135deg,#1d7977 0%,#1a4a48 100%) !important;box-shadow:0 6px 16px rgba(0,40,38,.25) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-info .alerta-appname,#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-appname,#rutina-avisos .alerta-stack .alerta-card.alerta-warn .alerta-appname{color:#0d3b38 !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-info .alerta-titulo,#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-titulo{color:#0d3b38 !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-warn .alerta-titulo{color:#06302e !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-info .alerta-desc,#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-desc{color:#1e5753 !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-warn .alerta-desc{color:#0d3b38 !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-info .alerta-time,#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-time,#rutina-avisos .alerta-stack .alerta-card.alerta-warn .alerta-time{color:rgba(13,59,56,.7) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ok .alerta-appname,#rutina-avisos .alerta-stack .alerta-card.alerta-ok .alerta-titulo{color:#fff !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ok .alerta-desc{color:rgba(255,255,255,.9) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ok .alerta-time{color:rgba(255,255,255,.75) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-cta,#rutina-avisos .alerta-stack .alerta-card.alerta-warn .alerta-cta,#rutina-avisos .alerta-stack .alerta-card.alerta-info .alerta-cta,#rutina-avisos .alerta-stack .alerta-card.alerta-ok .alerta-cta{color:#00726f !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo{background:linear-gradient(135deg,#F8E9EC 0%,#E4B9C3 100%) !important;box-shadow:0 6px 16px rgba(71,47,53,.15) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-avatar{background:#fff !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-appname,#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-titulo{color:#472F35 !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-desc{color:#472F35 !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-time{color:rgba(71,47,53,.7) !important}
+#rutina-avisos .alerta-stack .alerta-card.alerta-ciclo .alerta-cta{color:#7A3849 !important}
+#rutina-avisos .alerta-stack.solo-una .alerta-card{position:relative !important;height:auto !important;min-height:0}
+#rutina-avisos .alerta-stack.solo-una{height:auto !important}
+#rutina-avisos .alerta-stack.solo-una .alerta-desc{-webkit-line-clamp:unset !important;display:block !important;overflow:visible !important}
+#rutina-avisos .aviso-situacion .dec-sem-pos{margin-top:14px !important}
+body #s-entreno #rutina-avisos .aviso-situacion .dec-sem-pos .btn-t{background:#fff !important;color:#00726f !important;text-shadow:none !important;box-shadow:0 1px 3px rgba(0,0,0,.12) !important;border-radius:999px !important;min-height:46px !important;padding:10px 18px !important;font-size:15px !important}
+body #s-entreno #rutina-avisos .aviso-situacion .dec-sem-pos .btn-o{background:transparent !important;color:#fff !important;border:1.5px solid rgba(255,255,255,.85) !important;border-radius:999px !important;box-shadow:none !important;min-height:46px !important}
+#rutina-avisos .aviso-situacion .alerta-body > div:last-child:not(.alerta-desc):not(.dec-sem-pos){margin-top:10px;font-size:14px;line-height:1.5}
+#rutina-avisos .aviso-situacion .alerta-body button[style*="underline"]{color:inherit !important}
+
+/* «Cuéntame cómo te encuentras hoy»: iconos de Canva en las respuestas */
+.overlay [id^="ds-q-"] button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px}
+.overlay [id^="ds-q-"] .ds-ico{width:34px;height:34px;object-fit:contain;display:block}
+.overlay [id^="ds-q-"] .ds-lbl{line-height:1.25}
+/* Pila de Entreno: las tarjetas crecen con su contenido (la del posparto lleva dos botones) */
+#rutina-avisos .alerta-stack .alerta-card{height:auto !important;min-height:252px}
+#rutina-avisos .alerta-stack .alerta-card.aviso-situacion .alerta-desc{-webkit-line-clamp:unset !important;display:block !important;overflow:visible !important}
+
+/* ── Confirmación propia de la app (sustituye a confirm() del navegador) ── */
+.conf-ona { max-width: 340px; width: calc(100% - 40px); padding: 22px 20px 18px; border-radius: 20px; }
+.conf-ona-tit { font-family: var(--font-titulo, inherit); font-size: 19px; font-weight: 700; color: var(--n); margin-bottom: 8px; line-height: 1.25; }
+.conf-ona-txt { font-size: 14px; color: var(--g); line-height: 1.5; margin-bottom: 18px; }
+.conf-ona-btns { display: flex; gap: 10px; }
+.conf-ona-btns > button { flex: 1; min-height: 46px; padding: 10px 12px; border-radius: 14px; font-size: 14px; font-weight: 700; }
+.conf-ona.peligro .conf-ona-si { background: #7a1f2b !important; background-image: none !important; color: #fff !important; border-color: #7a1f2b !important; }
+/* Perfil › Mis datos: borrar va al final y en granate */
+body #s-perfil .zona-borrar { border: 1.5px solid rgba(122,31,43,.25); margin-top: 18px; }
+body #s-perfil .zona-borrar .btn-borrar-datos { width: 100%; min-height: 40px; padding: 8px 14px; font-size: 13px; font-weight: 700; color: #7a1f2b; border: 1.5px solid rgba(122,31,43,.45); background: transparent; border-radius: 14px; }
+
+/* Revisión 11 dic · 2. Botones: lo que se esconde en días de solo respiración y activación (posparto) y los botones ocultos por JS ganan a los display:flex !important */
+[data-solo-oculto]{display:none !important}
+#s-entreno button.btn-anadir[style*="display: none"],#s-entreno button.btn-finalizar[style*="display: none"]{display:none !important}
+
+/* Revisión 11 dic · 4. Diseño: «Ver técnica», «Variantes» y «YouTube» con el mismo estilo (antes turquesa claro, negro y rojo) */
+body .ex-top .ex-btns>button,body .ex-top .ex-btns>button[onclick*="toggleExp"],body .ex-top .ex-btns>button[onclick*="abrirYoutube"]{background:var(--tl) !important;color:var(--teal-800,#1E5753) !important;border:1px solid rgba(0,128,124,.18) !important;border-radius:10px !important;font-weight:700 !important;min-height:36px}
+/* Revisión 11 dic · 4. Diseño: lo último de cada pantalla se puede subir por encima del asistente flotante; con la barra fija de Entreno, más aún */
+.screen .scroll{padding-bottom:104px !important}
+body.sticky-visible #s-entreno .scroll{padding-bottom:180px !important}
+/* Revisión 11 dic · 4. Diseño: en todo Perfil los botones pequeños tienen el mismo tamaño que «Cambiar etapa»/«Editar» (antes Copia e IA usaba píldoras grandes) */
+html body #s-perfil .card .btn-o[style*="width:auto"],html body #s-perfil #perf-sub-copia .btn-o[style*="width:auto"],html body #s-perfil #perf-sub-copia .btn-s{min-height:34px !important;height:auto;padding:6px 16px !important;font-size:13px !important;border-radius:12px !important;letter-spacing:.3px;display:inline-flex !important;width:auto !important;white-space:nowrap}
+/* Revisión 11 dic · 4. Diseño: el punto rosa suelto entre el texto y la flecha de «Entendido, quiero entrenar» no significaba nada */
+.aviso-riesgos .ar-punto{display:none !important}
+/* Revisión 11 dic · 4. Diseño: «ONA · Tu ciclo» y «NORMAL (28 días)» en una sola línea (antes se partía) */
+.ep-cab .ep-app{white-space:nowrap;flex-shrink:0}
+.ep-cab .ep-num{white-space:nowrap;margin-left:auto;font-size:11px !important;letter-spacing:.2px}

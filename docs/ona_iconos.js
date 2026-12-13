@@ -54,7 +54,21 @@
     bandera:   '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
     cubiertos: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/>',
     hueso:     '<circle cx="12" cy="12" r="2"/><path d="M12 4v4M12 16v4"/>',
-    circulo:   '<circle cx="12" cy="12" r="8"/>'
+    circulo:   '<circle cx="12" cy="12" r="8"/>',
+    // Revisión 11 dic: iconos para los emojis que salían como punto turquesa
+    clip:      '<path d="M16.500 7.500 9 15a2.100 2.100 0 0 0 3 3l7.500-7.500a4.200 4.200 0 0 0-6-6L6 12a6.300 6.300 0 0 0 9 9l5.500-5.500"/>',
+    movil:     '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+    enviar:    '<path d="M21 3 3 10.500l7 2.500 2.500 7z"/><path d="M21 3 10 13"/>',
+    bicho:     '<ellipse cx="12" cy="13.500" rx="4.500" ry="6"/><path d="M12 7.500v12M9.500 5.500 8 3.500M14.500 5.500 16 3.500M7.500 11H4M7.500 15.500H4.500M16.500 11H20M16.500 15.500h3"/>',
+    escudo:    '<path d="M12 3 19 6v5.500c0 4.300-3 7.700-7 9.500-4-1.800-7-5.200-7-9.500V6z"/>',
+    caja:      '<path d="M4 8 12 4l8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
+    guardar:   '<path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19h14"/>',
+    estirar:   '<circle cx="12" cy="4.500" r="1.800"/><path d="M6 6.500 12 10l6-3.500M12 10v4.500M12 14.500 8.500 21M12 14.500l3.500 6.500"/>',
+    ancla:     '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10h8M5 13a7 7 0 0 0 14 0"/>',
+    lapiz:     '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+    pastilla:  '<rect x="3" y="8.500" width="18" height="7" rx="3.500" transform="rotate(-35 12 12)"/><path d="M10 9.100 14 14.900"/>',
+    ola:       '<path d="M3 15c2 0 2.500-2 4.500-2s2.500 2 4.500 2 2.500-2 4.500-2 2.500 2 4.500 2"/><path d="M3 10c2 0 2.500-2 4.500-2s2.500 2 4.500 2 2.500-2 4.500-2 2.500 2 4.500 2"/>',
+    copo:      '<path d="M12 3v18M4.200 7.500l15.600 9M4.200 16.500l15.600-9M10 4.500l2 2 2-2M10 19.500l2-2 2 2"/>'
   };
 
   function svg(nombre){
@@ -81,7 +95,14 @@
     '🚶':'andar','🏃':'andar','⚙':'ajustes','🔧':'ajustes','🛠':'ajustes','📷':'camara','📸':'camara','🔍':'lupa',
     '❌':'cruz','✕':'cruz','✖':'cruz','×':'cruz','🎙':'microfono','🎤':'microfono',
     '➕':'mas','🔙':'atras','💧':'gota','🏁':'bandera','🥗':'cubiertos','🍽':'cubiertos','🍩':'cubiertos','🍫':'cubiertos',
-    '🦴':'hueso','🐱':'pesa','⬜':'circulo','🟦':'circulo','🫃':'corazon','🔋':'rayo','🌬':'flor','🧬':'info'
+    '🦴':'hueso','🐱':'pesa','⬜':'circulo','🟦':'circulo','🫃':'corazon','🔋':'rayo','🌬':'flor','🧬':'info',
+    // Revisión 11 dic: antes salían como punto turquesa
+    '✓':'ok','📎':'clip','📱':'movil','📲':'movil','🚀':'enviar','🐞':'bicho','🛡':'escudo','🚫':'cruz','🎨':'chispa',
+    '🧰':'caja','📦':'caja','📜':'lista','💾':'guardar','🧍':'persona','🪞':'persona','⚓':'ancla','✏':'lapiz',
+    '🔎':'lupa','🧭':'diana','📍':'bandera','🗓':'calendario','🐟':'cubiertos','💊':'pastilla','🌊':'ola','🥚':'brote',
+    '🪨':'estrella','🌫':'cerebro','❄':'copo','🔁':'repetir','⭕':'circulo',
+    '🧱':'estirar','🧎':'estirar','🦿':'estirar','🌀':'estirar','📏':'estirar','🪽':'estirar','⬇':'estirar','🤲':'estirar',
+    '🚪':'estirar','🤗':'estirar','🪑':'estirar','🦋':'estirar'
   };
   const PUNTOS = { '🔴':'#b3261e', '🔵':'#3d7390', '🟡':'#c9962b', '🟢':'#2f7d5a', '🔹':'#3d7390' };
   // quitar sin sustituir (decoración sin significado)
@@ -90,7 +111,8 @@
   const claves = Object.keys(MAPA).concat(Object.keys(PUNTOS), QUITAR)
     .sort((a, b) => b.length - a.length)
     .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const RE = new RegExp('(' + claves.join('|') + '|[\u{1F300}-\u{1FAFF}☀-➿])[\\uFE0E\\uFE0F\\u200D]?', 'gu');
+  // Un emoji compuesto (🧘‍♀️, tonos de piel) es un solo icono: se traga el ZWJ + ♀/♂ y el modificador de tono
+  const RE = new RegExp('(' + claves.join('|') + '|[\u{1F300}-\u{1FAFF}☀-➿])[\\uFE0E\\uFE0F]?[\u{1F3FB}-\u{1F3FF}]?(?:\\u200D[\u2640\u2642\u2695\u{1F300}-\u{1FAFF}][\\uFE0E\\uFE0F]?)*\\u200D?', 'gu');
   const RE_TEST = new RegExp('(' + claves.join('|') + '|[\u{1F300}-\u{1FAFF}\u2600-\u27BF])', 'u');
 
   const SALTAR = { SCRIPT:1, STYLE:1, TEXTAREA:1, INPUT:1, OPTION:1, TITLE:1, SVG:1, CODE:1 };
